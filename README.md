@@ -3,7 +3,7 @@ Please defense Joseon!
 
 조선 디펜스. 도깨비가 고을을 돈다. 놀이패와 장수를 불러 막아라.
 
-바로 하기 https://jayjunhyoung-crypto.github.io/joseon-defense/
+바로 하기 https://onuoz.github.io/joseon-defense/
 
 ## 폰, 아이패드에 앱으로 깔기
 - 아이폰, 아이패드는 사파리로 링크를 열고 공유 버튼, 홈 화면에 추가 순서로 누르면 돼요.

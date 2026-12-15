@@ -2,7 +2,7 @@
 
 옵저버가 비추는 주황색 탐지 범위를 피해 끝까지 살아남는 게임이에요. 방 코드 하나로 친구들과 최대 8명까지 같이 할 수 있어요.
 
-바로 하기 https://jayjunhyoung-crypto.github.io/joseon-defense/observer-dodge/
+바로 하기 https://onuoz.github.io/joseon-defense/observer-dodge/
 
 ## 같이 하기
 

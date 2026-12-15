@@ -507,7 +507,7 @@ function openCoop() { auInit(); el.coopOv.hidden = false; renderCoop(); }
 function closeCoop() { el.coopOv.hidden = true; }
 function renderCoop() {
   const p = CO.partner, S = STAGES[NET.role === 'guest' && p ? (p.st || 0) : (SAVE.stageSel || 0)] || STAGES[0];
-  const GH = 'https://jayjunhyoung-crypto.github.io/joseon-defense/';
+  const GH = 'https://onuoz.github.io/joseon-defense/';
   const p2pHow = NET.role === 'host'
     ? (NET.srv === 're' ? '<p class="meta co-warn">연결 서버에 다시 붙는 중이에요. 이 화면을 켜 두세요</p>' : '<p class="meta"><span class="sync ok"></span>방이 열려 있어요. 코드를 보낸 뒤 이 화면으로 꼭 돌아와 주세요</p>')
     : (NET.srv === 're' ? '<p class="meta co-warn">연결 서버에 다시 붙는 중이에요</p>' : '<p class="meta">친구는 이 게임 링크를 열고 코드만 넣으면 돼요</p>');
