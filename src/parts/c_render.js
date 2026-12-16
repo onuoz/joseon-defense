@@ -195,6 +195,7 @@ function drawSprite(g, id, x, y, k, pose, face, alpha) {
   const maxW = SPRITE_H * 1.15; if (w > maxW) { h *= maxW / w; w = maxW; }
   /* the attack picture keeps the idle picture's scale, so an outstretched arm makes it wider, not the body smaller */
   let left = -w / 2;
+  const h0 = h, w0 = w, left0 = left;
   if (useA) {
     const r = h / I.naturalHeight, SA = SPRITE_SRC[fid] || {}, SI = SPRITE_SRC[id] || {};
     const fx = left + (SI.ax == null ? 0.5 : SI.ax) * w;
@@ -214,7 +215,18 @@ function drawSprite(g, id, x, y, k, pose, face, alpha) {
   g.save(); g.imageSmoothingQuality = 'high'; g.translate(x, y); g.scale(fs * k, k);
   if (alpha < 1) g.globalAlpha *= alpha;
   g.translate(lx, ly); g.scale(sx, sy);
-  drawWarped(g, S, left, h, w, W.b * fs, rigid ? 0 : Math.max(0, br) * 0.012, rigid);
+  const bend = W.b * fs, bulge = rigid ? 0 : Math.max(0, br) * 0.012;
+  /* a two-picture companion eases between its pictures instead of snapping: the strike picture fades in over the
+     first few hundredths of a second and the standing picture fades back over the end, so a big pose change reads as motion */
+  const twoPic = useA && fid === aid && !spriteReady(wid) && !spriteReady(lid);
+  const mixIn = twoPic ? Math.min(1, ap / 0.1) : 1, mixOut = twoPic ? Math.min(1, Math.max(0, (0.75 - ap) / 0.2)) : 1;
+  if (twoPic && mixIn < 1) {
+    drawWarped(g, I, left0, h0, w0, bend, bulge, rigid);
+    const a0 = g.globalAlpha; g.globalAlpha = a0 * mixIn; drawWarped(g, S, left, h, w, bend, bulge, rigid); g.globalAlpha = a0;
+  } else if (twoPic && mixOut < 1) {
+    drawWarped(g, S, left, h, w, bend, bulge, rigid);
+    const a0 = g.globalAlpha; g.globalAlpha = a0 * (1 - mixOut); drawWarped(g, I, left0, h0, w0, bend, bulge, rigid); g.globalAlpha = a0;
+  } else drawWarped(g, S, left, h, w, bend, bulge, rigid);
   /* melee companions leave a short white swing arc in front of them */
   if (c && c.s > 0.15 && c.s < 1.5) {
     const T = TYPES[TYPE_IX[id]];
