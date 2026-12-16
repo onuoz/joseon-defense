@@ -114,7 +114,7 @@ const TYPES = [
   { id: 'sangmo', name: '상모꾼', tier: 2, old: 1, fam: 'samul', origin: '풍물놀이', skill: '열두 발 상모', desc: '긴 상모 끈을 돌려 둘레를 모두 휩쓸어요', dmg: 40, cd: 1.0, range: 2.1, kind: 'pulse' },
   { id: 'chwibari', name: '취발이', tier: 2, old: 1, fam: 'tal', origin: '봉산탈춤', skill: '술불 뿜기', desc: '앞쪽 부채꼴로 불을 뿜어 3초 동안 태워요', dmg: 44, cd: 1.3, range: 3.0, kind: 'cone', cone: 0.62, burn: 0.5 },
   { id: 'mudong', name: '무동', tier: 2, old: 1, fam: 'samul', origin: '농악 무동놀이', skill: '어깨 위 소고', desc: '어깨 위 아이가 소고를 울려 둘레 여덟 칸 동료의 공격력을 20% 올려요. 소고도 던져요', dmg: 30, cd: 0.9, range: 3.2, kind: 'shot', shot: 'sogo', dmgAura: 0.2 },
-  { id: 'sansin', name: '산신령', tier: 2, fam: 'suho', origin: '산신 신앙', skill: '산신 벼락', desc: '지팡이로 벼락을 내려 맞은 자리 둘레를 치고, 셋에 한 번꼴로 기절시켜요', dmg: 62, cd: 1.3, range: 3.6, kind: 'thump', aoe: 0.9, stunP: 0.33, stunT: 0.6 },
+  { id: 'sansin', name: '산신령', tier: 2, fam: 'suho', origin: '산신 신앙', skill: '산신 벼락', desc: '손을 들어 하늘에서 벼락을 불러 맞은 자리 둘레를 치고, 셋에 한 번꼴로 기절시켜요', dmg: 62, cd: 1.3, range: 3.6, kind: 'thump', aoe: 0.9, stunP: 0.33, stunT: 0.6 },
   { id: 'samjogo', name: '삼족오', tier: 2, old: 1, fam: 'suho', origin: '고구려 해 신화', skill: '해불', desc: '해처럼 타오르는 불덩이를 날려 맞은 도깨비를 3초 동안 태워요', dmg: 46, cd: 1.0, range: 3.8, kind: 'shot', shot: 'sunfire', burn: 0.45 },
   { id: 'gwakjaewoo', name: '곽재우', tier: 2, fam: 'jang', origin: '홍의장군', skill: '홍의 돌격', desc: '붉은 옷을 휘날리며 도깨비 무리에 뛰어들어 둘레를 베고 잠깐 멈춰 세워요', dmg: 105, cd: 1.5, range: 3.4, kind: 'pounce', aoe: 0.95, stunT: 0.35 },
   { id: 'gwonyul', name: '권율', tier: 2, old: 1, fam: 'jang', origin: '행주대첩', skill: '행주 돌팔매', desc: '행주산성의 돌을 날려 맞은 자리 둘레를 크게 치고 느리게 해요', dmg: 58, cd: 1.35, range: 3.6, kind: 'thump', aoe: 1.1, slow: 0.3, slowT: 1.2 },

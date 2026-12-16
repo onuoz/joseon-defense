@@ -186,9 +186,11 @@ function drawSprite(g, id, x, y, k, pose, face, alpha) {
   const ap = pose.ap == null ? 1 : pose.ap, c = atkCurve(ap), I = SPRITES[id];
   /* drawn frames, when a companion has them: a wind-up picture while it pulls back, then the strike picture.
      without a wind-up picture the strike picture covers both */
-  const wid = id + '_wind', aid = id + '_atk', hasW = !!c && ap < 0.18 && spriteReady(wid);
-  const useA = hasW || (!!c && ap < 0.75 && spriteReady(aid));
-  const fid = hasW ? wid : aid, S = useA ? SPRITES[fid] : I;
+  const wid = id + '_wind', aid = id + '_atk', lid = id + '_fol', hasW = !!c && ap < 0.18 && spriteReady(wid);
+  /* and a follow-through picture once the hit has landed: the weapon swung past, the body still leaning in */
+  const hasL = !!c && !hasW && ap >= 0.42 && ap < 0.75 && spriteReady(lid);
+  const useA = hasW || hasL || (!!c && ap < 0.75 && spriteReady(aid));
+  const fid = hasW ? wid : hasL ? lid : aid, S = useA ? SPRITES[fid] : I;
   let h = SPRITE_H * ((SPRITE_SRC[id] && SPRITE_SRC[id].h) || 1), w = h * I.naturalWidth / I.naturalHeight;
   const maxW = SPRITE_H * 1.15; if (w > maxW) { h *= maxW / w; w = maxW; }
   /* the attack picture keeps the idle picture's scale, so an outstretched arm makes it wider, not the body smaller */
@@ -1333,7 +1335,9 @@ const CV = { cv: null, g: null, w: 0, h: 0, d: 1, st: new Map(), parts: [], shot
 const CAVE_PROJ = { shot: 1, bolts: 1, volley: 1, homing: 1, cannon: 1, boomerang: 1, axes: 1, wave: 1 }, CAVE_BEAM = { chain: 1, beam: 1 };
 /* 지금 그림은 대부분 왼쪽을 보고 그려졌고, 이 동료들만 오른쪽을 봐요. 굴 보기에서 대장 쪽으로 돌려 세울 때 써요.
    새 그림(오른쪽 보기)으로 바꾸면 여기도 같이 고쳐요 */
-const LOOKS_RIGHT = new Set(['sugun', 'gaksi', 'sapsal', 'gwakjaewoo', 'yeongno', 'bari', 'geobukseon', 'cheongryong', 'jujak', 'hyeonmu', 'hwangryong', 'choimuseon']);
+/* redrawn companions (2026-12) all face right */
+const LOOKS_RIGHT = new Set(['sugun', 'gaksi', 'sapsal', 'gwakjaewoo', 'yeongno', 'bari', 'geobukseon', 'cheongryong', 'jujak', 'hyeonmu', 'hwangryong', 'choimuseon',
+  'halmi', 'kkwaenggwari', 'dolhareubang', 'sugun', 'janggu', 'jangseung', 'sapsal', 'singijeon', 'yangban', 'seonbi', 'sansin', 'gwakjaewoo', 'bangsangsi', 'haetae', 'yisunsin', 'bobusang', 'mudang', 'euljimundeok']);
 const CAVE_COL = { arrow: '#f3e6c8', coin: '#ffd36a', ink: '#3a2c44', yarn: '#f4efe6', rocket: '#ff8a3a', sunray: '#ffe27a', waterorb: '#6ec8ff', pearl: '#fff3c4', dragon: '#7ee3a8', flood: '#5aa8ff', bwave: '#5aa8ff' };
 function caveViewAttach(c) {
   CV.cv = c; if (!c) return;
